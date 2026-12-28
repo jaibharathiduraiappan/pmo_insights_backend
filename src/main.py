@@ -23,7 +23,6 @@ def get_projects_needing_attention(db: Session = Depends(get_db)):
 
 @app.get("/insights/high-burn-projects")
 def get_high_burn_projects(db: Session = Depends(get_db)):
-    # 75% mela budget selavu aagi, 50% kulla work mudinja projects
     query = text("""
         SELECT project_id, project_name, budgeted_cost, actual_cost, 
                budget_utilization, completion_percentage
