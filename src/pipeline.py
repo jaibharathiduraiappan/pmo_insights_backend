@@ -33,6 +33,7 @@ def clean_employees(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 def clean_changes(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.loc[:, ~df.columns.astype(str).str.contains('^Unnamed', case=False, na=False)].copy()
     df = df[df["Change ID"].notna() & df["Change ID"].astype(str).str.startswith("CHG-")].copy()
     df["Request Date"] = pd.to_datetime(df["Request Date"]).dt.date
     df["Implementation Date"] = pd.to_datetime(df["Implementation Date"], errors="coerce").dt.date
@@ -50,6 +51,7 @@ def run_pipeline(projects_df, tasks_df, employees_df, changes_df):
     e_clean.to_sql("employees", engine, if_exists="replace", index=False)
     c_clean.to_sql("change_requests", engine, if_exists="replace", index=False)
     print("Data cleaned and loaded into PostgreSQL successfully!")
+
 def load_from_excel(file_path: str):
     excel_file = pd.ExcelFile(file_path)
     projects_df = tasks_df = employees_df = changes_df = None
@@ -74,4 +76,4 @@ def load_from_excel(file_path: str):
     run_pipeline(projects_df, tasks_df, employees_df, changes_df)
 
 if __name__ == "__main__":
-    load_from_excel("data/IT_Project_Management_Data.xlsx")
+    load_from_excel("data/IT_Project_Management_Data (1).xlsx")

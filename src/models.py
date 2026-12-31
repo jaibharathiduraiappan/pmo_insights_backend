@@ -3,6 +3,7 @@ from typing import Optional
 from pydantic import BaseModel
 
 class ProjectInsight(BaseModel):
+    rank: int
     project_id: str
     project_name: str
     client_name: Optional[str] = None
@@ -11,7 +12,9 @@ class ProjectInsight(BaseModel):
     remarks: Optional[str] = None
     budgeted_cost: float
     actual_cost: float
+    budget_utilization: float
     completion_percentage: float
+    flag_reason: str
 
 class HighBurnProject(BaseModel):
     project_id: str
